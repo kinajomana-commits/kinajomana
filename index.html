@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AnimeGuide - دليل الأنمي القانوني</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6c5ce7;
+            --secondary: #00cec9;
+            --accent: #fd79a8;
+            --bg-dark: #0a0a0f;
+            --bg-card: #12121f;
+            --bg-card-hover: #1e1e32;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0b8;
+            --border: rgba(255,255,255,0.06);
+            --crunchy: #f47521;
+            --netflix: #e50914;
+            --shahid: #00d2d3;
+            --success: #00b894;
+            --danger: #d63031;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            min-height: 100vh;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-dark); }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 4px; }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .nav-links a:hover, .nav-links a.active { color: var(--text-primary); }
+
+        .nav-actions { display: flex; gap: 15px; align-items: center; }
+
+        .search-box { position: relative; }
+        .search-box input {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 25px;
+            padding: 10px 20px 10px 45px;
+            color: var(--text-primary);
+            width: 250px;
+            outline: none;
+            font-family: 'Cairo', sans-serif;
+            transition: all 0.3s ease;
+        }
+        .search-box input:focus { border-color: var(--primary); width: 300px; }
+        .search-box i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--text-secondary); }
+
+        .btn {
+            padding: 10px 25px;
+            border-radius: 25px;
+            border: none;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%);
+            color: white;
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(108, 92, 231, 0.4); }
+
+        .main-content { margin-top: 80px; padding: 40px; max-width: 1400px; margin-left: auto; margin-right: auto; }
+
+        .hero {
+            padding: 40px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(108, 92, 231, 0.15) 0%, transparent 50%);
+            z-index: 0;
+        }
+        .hero-content { position: relative; z-index: 1; text-align: center; padding: 40px 0; }
+        .hero h1 { font-size: 3rem; font-weight: 800; margin-bottom: 15px; }
+        .hero p { color: var(--text-secondary); font-size: 1.2rem; max-width: 700px; margin: 0 auto 30px; line-height: 1.8; }
+
+        .platforms-bar {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+        .platform-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        .platform-badge.crunchy { background: rgba(244, 117, 33, 0.15); color: var(--crunchy); border-color: var(--crunchy); }
+        .platform-badge.netflix { background: rgba(229, 9, 20, 0.15); color: var(--netflix); border-color: var(--netflix); }
+        .platform-badge.shahid { background: rgba(0, 210, 211, 0.15); color: var(--shahid); border-color: var(--shahid); }
+        .platform-badge:hover { transform: translateY(-3px); filter: brightness(1.2); }
+
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        .section-title h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .section-title h2 i { color: var(--primary); }
+
+        .anime-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+
+        .anime-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            border: 1px solid var(--border);
+            position: relative;
+        }
+        .anime-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            border-color: var(--primary);
+        }
+
+        .card-image {
+            position: relative;
+            aspect-ratio: 3/4;
+            overflow: hidden;
+        }
+        .card-image img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .anime-card:hover .card-image img { transform: scale(1.1); }
+
+        .card-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(10,10,15,0.95) 0%, transparent 60%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .anime-card:hover .card-overlay { opacity: 1; }
+
+        .play-btn {
+            width: 50px; height: 50px;
+            background: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+            align-self: center;
+            transform: scale(0);
+            transition: transform 0.3s ease 0.1s;
+        }
+        .anime-card:hover .play-btn { transform: scale(1); }
+
+        .card-info { padding: 20px; }
+        .card-title { font-weight: 700; font-size: 1.1rem; margin-bottom: 10px; }
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+        }
+        .rating { display: flex; align-items: center; gap: 5px; color: #ffd700; }
+
+        .platform-links {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .platform-link {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .platform-link.crunchy { background: rgba(244, 117, 33, 0.2); color: var(--crunchy); }
+        .platform-link.netflix { background: rgba(229, 9, 20, 0.2); color: var(--netflix); }
+        .platform-link.shahid { background: rgba(0, 210, 211, 0.2); color: var(--shahid); }
+        .platform-link:hover { filter: brightness(1.3); transform: scale(1.05); }
+
+        .quality-badge {
+            position: absolute;
+            top: 10px; left: 10px;
+            background: linear-gradient(135deg, #00cec9 0%, #81ecec 100%);
+            color: var(--bg-dark);
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.75rem;
+        }
+        .ep-badge {
+            position: absolute;
+            top: 10px; right: 10px;
+            background: rgba(0,0,0,0.7);
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .new-ep-badge {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, var(--success), var(--secondary));
+            color: var(--bg-dark);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            z-index: 5;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.1); }
+        }
+
+        .watchlist-btn {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%) scale(0);
+            background: rgba(0,0,0,0.8);
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 5;
+        }
+        .anime-card:hover .watchlist-btn { transform: translateX(-50%) scale(1); }
+        .watchlist-btn:hover { background: var(--accent); color: white; }
+        .watchlist-btn.in-list { background: var(--accent); color: white; }
+
+        .watchlist-section {
+            display: none;
+            padding: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .watchlist-section.active { display: block; }
+        .watchlist-empty {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-secondary);
+        }
+        .watchlist-empty i { font-size: 4rem; margin-bottom: 20px; color: var(--primary); opacity: 0.5; }
+
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: var(--bg-dark);
+            border-radius: 2px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+
+        .episode-tracker {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.95);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+        }
+        .episode-tracker.active { display: flex; }
+        .tracker-content {
+            width: 100%;
+            max-width: 900px;
+            background: var(--bg-card);
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .tracker-header {
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(108,92,231,0.3) 0%, rgba(0,206,201,0.1) 100%);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .tracker-header img {
+            width: 100px;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+        .tracker-header h2 { font-size: 1.8rem; margin-bottom: 10px; }
+        .tracker-header p { color: var(--text-secondary); }
+        .tracker-body { padding: 30px; }
+        .episode-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .episode-box {
+            aspect-ratio: 1;
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .episode-box:hover { border-color: var(--primary); transform: scale(1.1); }
+        .episode-box.watched { background: linear-gradient(135deg, var(--primary), var(--secondary)); border-color: transparent; }
+        .episode-box.watched::after {
+            content: '00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            bottom: 2px;
+            right: 2px;
+            font-size: 0.6rem;
+        }
+        .episode-box.new-ep {
+            background: linear-gradient(135deg, var(--success), var(--secondary));
+            border-color: transparent;
+            animation: glow 2s infinite;
+        }
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 5px rgba(0, 184, 148, 0.5); }
+            50% { box-shadow: 0 0 15px rgba(0, 184, 148, 0.8); }
+        }
+
+        .tracker-close {
+            position: absolute;
+            top: 20px; left: 20px;
+            width: 40px; height: 40px;
+            background: rgba(0,0,0,0.7);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+        .tracker-close:hover { background: var(--accent); transform: rotate(90deg); }
+
+        .tracker-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        .tracker-action-btn {
+            padding: 12px 25px;
+            border-radius: 25px;
+            border: none;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .tracker-action-btn.primary { background: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%); color: white; }
+        .tracker-action-btn.secondary { background: var(--bg-dark); color: var(--text-primary); border: 1px solid var(--border); }
+
+        .stats-bar {
+            display: flex;
+            gap: 30px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        .stat-item { display: flex; align-items: center; gap: 8px; color: var(--text-secondary); font-size: 0.9rem; }
+        .stat-item i { color: var(--secondary); }
+
+        .categories {
+            display: flex;
+            gap: 15px;
+            padding-bottom: 30px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        .categories::-webkit-scrollbar { display: none; }
+        .category-btn {
+            padding: 12px 25px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 25px;
+            color: var(--text-secondary);
+            font-family: 'Cairo', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+        .category-btn:hover, .category-btn.active {
+            background: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%);
+            color: white;
+            border-color: transparent;
+        }
+
+        /* ===== NEW: Update Button ===== */
+        .update-fab {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 56px; height: 56px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, var(--success), var(--secondary));
+            color: white;
+            font-size: 1.3rem;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(0, 184, 148, 0.4);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+        }
+        .update-fab:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 35px rgba(0, 184, 148, 0.6);
+        }
+        .update-fab.spinning { animation: spin 1s linear infinite; }
+        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        .update-fab .fab-badge {
+            position: absolute;
+            top: -4px; right: -4px;
+            background: var(--danger);
+            color: white;
+            font-size: 0.65rem;
+            width: 20px; height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            animation: pulse 2s infinite;
+        }
+
+        /* ===== NEW: Toast ===== */
+        .toast-container {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 5000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .toast {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 300px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            animation: toastIn 0.4s ease, toastOut 0.4s ease 4.6s forwards;
+            border-right: 4px solid var(--success);
+        }
+        @keyframes toastIn {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes toastOut {
+            from { opacity: 1; transform: translateX(0); }
+            to { opacity: 0; transform: translateX(-30px); }
+        }
+        .toast-icon { font-size: 1.3rem; color: var(--success); }
+        .toast-content h4 { font-size: 0.95rem; margin-bottom: 2px; }
+        .toast-content p { font-size: 0.8rem; color: var(--text-secondary); }
+
+        /* ===== NEW: New Episodes Section ===== */
+        .new-episodes-section {
+            display: none;
+            padding: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .new-episodes-section.active { display: block; }
+        .new-episodes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+        }
+        .new-episode-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid var(--border);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .new-episode-card::before {
+            content: '';
+            position: absolute;
+            top: 0; right: 0;
+            width: 4px; height: 100%;
+            background: linear-gradient(to bottom, var(--success), var(--secondary));
+        }
+        .new-episode-card:hover {
+            transform: translateX(-5px);
+            border-color: var(--success);
+        }
+        .new-episode-card img {
+            width: 70px; height: 100px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        .new-episode-info { flex: 1; }
+        .new-episode-info h3 { font-size: 1rem; margin-bottom: 5px; }
+        .new-episode-info p { font-size: 0.85rem; color: var(--text-secondary); }
+        .new-episode-badge {
+            background: linear-gradient(135deg, var(--success), var(--secondary));
+            color: var(--bg-dark);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        /* ===== NEW: Update Result Modal ===== */
+        .update-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.9);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .update-modal.active { display: flex; }
+        .update-modal-content {
+            width: 100%;
+            max-width: 500px;
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 30px;
+            position: relative;
+            border: 1px solid var(--border);
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        .update-modal-content h2 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .update-modal-content h2 i { color: var(--success); }
+        .update-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: var(--bg-dark);
+            border-radius: 12px;
+            margin-bottom: 10px;
+            border-right: 3px solid var(--success);
+            animation: slideIn 0.3s ease;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .update-item img {
+            width: 50px; height: 70px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .update-item .info { flex: 1; }
+        .update-item .info h4 { font-size: 0.95rem; margin-bottom: 4px; }
+        .update-item .info p { font-size: 0.8rem; color: var(--text-secondary); }
+        .update-empty {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-secondary);
+        }
+        .update-empty i { font-size: 3rem; margin-bottom: 15px; opacity: 0.5; }
+
+        @media (max-width: 768px) {
+            .anime-grid { grid-template-columns: repeat(2, 1fr); gap: 15px; }
+            .hero h1 { font-size: 2rem; }
+            .navbar { padding: 15px 20px; }
+            .nav-links { display: none; }
+            .main-content { padding: 20px; }
+            .new-episodes-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-compass"></i>
+            AnimeGuide
+        </div>
+        <ul class="nav-links">
+            <li><a onclick="showSection('home')" class="active" id="nav-home">الرئيسية</a></li>
+            <li><a onclick="showSection('watchlist')" id="nav-watchlist">قائمتي (<span id="watchlist-count">0</span>)</a></li>
+            <li><a onclick="showSection('new-episodes')" id="nav-new">الحلقات الجديدة</a></li>
+            <li><a onclick="showSection('stats')" id="nav-stats">إحصائيات</a></li>
+        </ul>
+        <div class="nav-actions">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="ابحث عن أنمي..." onkeyup="searchAnime()">
+                <i class="fas fa-search"></i>
+            </div>
+        </div>
+    </nav>
+
+    <div id="home-section" class="main-content">
+        <div class="hero">
+            <div class="hero-bg"></div>
+            <div class="hero-content">
+                <h1>دليل الأنمي القانوني</h1>
+                <p>اكتشف أين يمكنك مشاهدة الأنمي المفضل لديك بشكل قانوني. نربطك مباشرة بالمنصات الرسمية التي تحتوي على الترخيص.</p>
+                <div class="platforms-bar">
+                    <div class="platform-badge crunchy" onclick="filterByPlatform('crunchyroll')">
+                        <i class="fas fa-play-circle"></i> Crunchyroll
+                    </div>
+                    <div class="platform-badge netflix" onclick="filterByPlatform('netflix')">
+                        <i class="fas fa-tv"></i> Netflix
+                    </div>
+                    <div class="platform-badge shahid" onclick="filterByPlatform('shahid')">
+                        <i class="fas fa-globe"></i> Shahid
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="categories">
+            <button class="category-btn active" onclick="filterCategory('all')">الكل</button>
+            <button class="category-btn" onclick="filterCategory('shonen')">شونين</button>
+            <button class="category-btn" onclick="filterCategory('action')">أكشن</button>
+            <button class="category-btn" onclick="filterCategory('fantasy')">فانتازيا</button>
+            <button class="category-btn" onclick="filterCategory('isekai')">إيسيكاي</button>
+            <button class="category-btn" onclick="filterCategory('seinen')">سينين</button>
+        </div>
+
+        <div class="section-title">
+            <h2><i class="fas fa-fire"></i> الأكثر شعبية</h2>
+        </div>
+        <div class="anime-grid" id="popularGrid"></div>
+
+        <div class="section-title">
+            <h2><i class="fas fa-star"></i> الأعلى تقييماً</h2>
+        </div>
+        <div class="anime-grid" id="ratedGrid"></div>
+    </div>
+
+    <div id="watchlist-section" class="watchlist-section">
+        <div class="section-title">
+            <h2><i class="fas fa-bookmark"></i> قائمة مشاهدتي</h2>
+        </div>
+        <div id="watchlist-content">
+            <div class="watchlist-empty">
+                <i class="fas fa-film"></i>
+                <h3>قائمتك فارغة</h3>
+                <p>أضف الأنمي المفضل لديك من الصفحة الرئيسية لبدء التتبع</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="new-episodes-section" class="new-episodes-section">
+        <div class="section-title">
+            <h2><i class="fas fa-bolt"></i> الحلقات الجديدة</h2>
+        </div>
+        <div id="new-episodes-content">
+            <div class="watchlist-empty">
+                <i class="fas fa-tv"></i>
+                <h3>لا توجد حلقات جديدة</h3>
+                <p>ستظهر هنا الحلقات الجديدة التي تم إصدارها</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="stats-section" class="watchlist-section">
+        <div class="section-title">
+            <h2><i class="fas fa-chart-bar"></i> إحصائيات المشاهدة</h2>
+        </div>
+        <div style="background: var(--bg-card); border-radius: 20px; padding: 40px; text-align: center;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; margin-bottom: 40px;">
+                <div style="padding: 30px; background: var(--bg-dark); border-radius: 16px;">
+                    <i class="fas fa-tv" style="font-size: 3rem; color: var(--primary); margin-bottom: 15px;"></i>
+                    <h3 style="font-size: 2.5rem; margin-bottom: 10px;" id="total-anime">0</h3>
+                    <p style="color: var(--text-secondary);">أنمي في القائمة</p>
+                </div>
+                <div style="padding: 30px; background: var(--bg-dark); border-radius: 16px;">
+                    <i class="fas fa-eye" style="font-size: 3rem; color: var(--secondary); margin-bottom: 15px;"></i>
+                    <h3 style="font-size: 2.5rem; margin-bottom: 10px;" id="total-episodes">0</h3>
+                    <p style="color: var(--text-secondary);">حلقة مشاهدة</p>
+                </div>
+                <div style="padding: 30px; background: var(--bg-dark); border-radius: 16px;">
+                    <i class="fas fa-clock" style="font-size: 3rem; color: var(--accent); margin-bottom: 15px;"></i>
+                    <h3 style="font-size: 2.5rem; margin-bottom: 10px;" id="total-hours">0</h3>
+                    <p style="color: var(--text-secondary);">ساعة مشاهدة</p>
+                </div>
+            </div>
+            <div id="stats-details" style="text-align: right;"></div>
+        </div>
+    </div>
+
+    <div class="episode-tracker" id="trackerModal">
+        <div class="tracker-content">
+            <button class="tracker-close" onclick="closeTracker()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="tracker-header" id="trackerHeader"></div>
+            <div class="tracker-body">
+                <h3>تتبع الحلقات</h3>
+                <div class="stats-bar">
+                    <div class="stat-item"><i class="fas fa-eye"></i> <span id="watched-count">0</span> مشاهدة</div>
+                    <div class="stat-item"><i class="fas fa-tv"></i> <span id="total-count">0</span> إجمالي</div>
+                    <div class="stat-item"><i class="fas fa-percentage"></i> <span id="progress-percent">0%</span></div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-bar" style="width: 0%"></div>
+                </div>
+                <div class="episode-grid" id="episodeGrid"></div>
+                <div class="tracker-actions">
+                    <button class="tracker-action-btn primary" onclick="markAllWatched()">
+                        <i class="fas fa-check-double"></i> تحديد الكل كمشاهد
+                    </button>
+                    <button class="tracker-action-btn secondary" onclick="resetProgress()">
+                        <i class="fas fa-redo"></i> إعادة تعيين
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Update Result Modal -->
+    <div class="update-modal" id="updateModal">
+        <div class="update-modal-content">
+            <button class="tracker-close" onclick="closeUpdateModal()" style="top: 15px; left: 15px;">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2><i class="fas fa-check-circle"></i> نتيجة التحديث</h2>
+            <div id="updateModalContent"></div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Update FAB -->
+    <button class="update-fab" id="updateFab" onclick="checkForNewEpisodes()">
+        <i class="fas fa-sync-alt"></i>
+        <span class="fab-badge" id="fab-badge" style="display:none">0</span>
+    </button>
+
+    <script>
+
+        const animeData = [
+            {
+                id: 1, title: "ون بيس", original: "One Piece",
+                image: "https://kimi-web-img.moonshot.cn/img/japanesegallery.com/206841685482b2a29c77aaf0242d855d9a722d72.jpg",
+                rating: 9.8, episodes: 1070, year: 1999, quality: "1080p",
+                category: ["shonen", "action", "adventure"],
+                platforms: [
+                    { name: "Crunchyroll", url: "https://www.crunchyroll.com/series/GRMG8ZQZR/one-piece", type: "crunchyroll" },
+                    { name: "Netflix", url: "https://www.netflix.com/search?q=one%20piece", type: "netflix" }
+                ],
+                nextEpisode: 1071, airingDay: "السبت", hasNew: false
+            },
+            {
+                id: 2, title: "قاتل الشياطين", original: "Demon Slayer",
+                image: "https://kimi-web-img.moonshot.cn/img/image.tmdb.org/c02046ae4a38969aaaab0173f83315c17ab634cc.jpg",
+                rating: 9.7, episodes: 55, year: 2019, quality: "1080p",
+                category: ["shonen", "action", "fantasy"],
+                platforms: [
+                    { name: "Crunchyroll", url: "https://www.crunchyroll.com/series/GY5P48XEY/demon-slayer-kimetsu-no-yaiba", type: "crunchyroll" },
+                    { name: "Netflix", url: "https://www.netflix.com/search?q=demon%20slayer", type: "netflix" }
+                ],
+                nextEpisode: 56, airingDay: "الأحد", hasNew: false
+            },
+            {
+                id: 3, title: "هجوم العمالقة", original: "Attack on Titan",
+                image: "https://kimi-web-img.moonshot.cn/img/cdn.europosters.eu/21d9092f8ee2dd95d26d8f7cf2cf2b219961254d.jpg",
+                rating: 9.8, episodes: 87, year: 2013, quality: "1080p",
+                category: ["shonen", "action", "seinen"],
+                platforms: [
+                    { name: "Crunchyroll", url: "https://www.crunchyroll.com/series/GR751KNZY/attack-on-titan", type: "crunchyroll" },
+                    { name: "Netflix", url: "https://www.netflix.com/search?q=attack%20on%20titan", type: "netflix" }
+                ],
+                nextEpisode: 88, airingDay: "الأحد", hasNew: false
+            },
+            {
+                id: 4, title: "ناروتو شيبودن", original: "Naruto Shippuden",
+                image: "https://kimi-web-img.moonshot.cn/img/imgc.allpostersimages.com/bc9631bee61c4d48cf9d4aa023b5112f3aea736d.jpg",
+                rating: 9.5, episodes: 500, year: 2007, quality: "720p",
+                category: ["shonen", "action"],
+                platforms: [
+                    { name: "Crunchyroll", url: "https://www.crunchyroll.com/series/GYQ4MW246/naruto-shippuden", type: "crunchyroll" },
+                    { name: "Netflix", url: "https://www.netflix.com/search?q=naruto", type: "netflix" }
+                ],
+                nextEpisode: null, airingDay: null, hasNew: false
+            },
+            {
+                id: 5, title: "بليتش", original: "Bleach",
+                image: "https://kimi-web-img.moonshot.cn/img/m.media-amazon.com/1fd6aeb81f7dbfeb95e9764e8b668a6b97cbcc92.jpg",
+                rating: 9.3, episodes: 366, year: 2004, quality: "1080p",
+                category: ["shonen", "action", "fantasy"],
+                platforms: [
+                    { name: "Crunchyroll", url: "https://www.crunchyroll.com/series/G63VGG2NY/bleach", type: "crunchyroll" },
+                    { name: "Netflix", url: "https://www.netflix.com/search?q=bleach", type: "netflix" }
+                ],
+                nextEpisode: 367, airingDay: "السبت", hasNew: false
+            },
+            {
+                id: 6, title: "جوجوتسو كايزن", original: "Jujutsu Kaisen",
+                image: "https://kimi-web-img.moonshot.cn/img/imgc.allpostersimages.com/9e390502a76d0551306ca062c330cfc2a8b90699.jpg",
+                rating: 9.6, episodes: 48, year: 2020, quality: "1080p",
+                category: ["shonen", "action", "fantasy"],
+                platforms: [
+                    { name: "Crunchyroll", url: "https://www.crunchyroll.com/series/GRDV0019R/jujutsu-kaisen", type: "crunchyroll" },
+                    { name: "Netflix", url: "https://www.netflix.com/search?q=jujutsu%20kaisen", type: "netflix" }
+                ],
+                nextEpisode: 49, airingDay: "الخميس", hasNew: false
+            },
+            {
+                id: 7, title: "دراغون بول زد", original: "Dragon Ball Z",
+                image: "https://kimi-web-img.moonshot.cn/img/m.media-amazon.com/26f8c5b75314b3a607c588e873b4a3cdf7a1d643.jpg",
+                rating: 9.4, episodes: 291, year: 1989, quality: "1080p",
+                category: ["shonen", "action"],
+                platforms: [
+                    { name: "Crunchyroll", url: "https://www.crunchyroll.com/series/G8DHV7W21/dragon-ball-z", type: "crunchyroll" },
+                    { name: "Netflix", url: "https://www.netflix.com/search?q=dragon%20ball", type: "netflix" }
+                ],
+                nextEpisode: null, airingDay: null, hasNew: false
+            },
+            {
+                id: 8, title: "سوورد آرت أونلاين", original: "Sword Art Online",
+                image: "https://kimi-web-img.moonshot.cn/img/cdn11.bigcommerce.com/e8eeb40c84db66b65fbda187c37a1588cbd35201.jpg",
+                rating: 9.0, episodes: 96, year: 2012, quality: "1080p",
+                category: ["isekai", "action", "romance"],
+                platforms: [
+                    { name: "Crunchyroll", url: "https://www.crunchyroll.com/series/G6JQQ1V9R/sword-art-online", type: "crunchyroll" },
+                    { name: "Netflix", url: "https://www.netflix.com/search?q=sword%20art%20online", type: "netflix" }
+                ],
+                nextEpisode: 97, airingDay: "السبت", hasNew: false
+            },
+            {
+                id: 9, title: "فول ميتال الكيميائي", original: "Fullmetal Alchemist: Brotherhood",
+                image: "https://kimi-web-img.moonshot.cn/img/cdn11.bigcommerce.com/18e5f6ad7191464835087f50d9deeffd1598b451.jpg",
+                rating: 9.9, episodes: 64, year: 2009, quality: "1080p",
+                category: ["shonen", "action", "adventure"],
+                platforms: [
+                    { name: "Crunchyroll", url: "https://www.crunchyroll.com/series/GRGGPG93R/fullmetal-alchemist-brotherhood", type: "crunchyroll" },
+                    { name: "Netflix", url: "https://www.netflix.com/search?q=fullmetal%20alchemist", type: "netflix" }
+                ],
+                nextEpisode: null, airingDay: null, hasNew: false
+            },
+            {
+                id: 10, title: "ديث نوت", original: "Death Note",
+                image: "https://kimi-web-img.moonshot.cn/img/rukminim2.flixcart.com/9630879965e3f8fbec7ff290b9a2f84cc743829d.jpeg",
+                rating: 9.7, episodes: 37, year: 2006, quality: "1080p",
+                category: ["seinen", "fantasy"],
+                platforms: [
+                    { name: "Netflix", url: "https://www.netflix.com/search?q=death%20note", type: "netflix" },
+                    { name: "Crunchyroll", url: "https://www.crunchyroll.com/series/G6QEMD7Z6/death-note", type: "crunchyroll" }
+                ],
+                nextEpisode: null, airingDay: null, hasNew: false
+            },
+            {
+                id: 11, title: "ون بنش مان", original: "One Punch Man",
+                image: "https://kimi-web-img.moonshot.cn/img/xonomax.com/48724460698f6a8e074ceee7239e82c568afbd84.jpg",
+                rating: 9.5, episodes: 24, year: 2015, quality: "1080p",
+                category: ["seinen", "action", "comedy"],
+                platforms: [
+                    { name: "Netflix", url: "https://www.netflix.com/search?q=one%20punch%20man", type: "netflix" },
+                    { name: "Crunchyroll", url: "https://www.crunchyroll.com/series/GYQ4M3K1Y/one-punch-man", type: "crunchyroll" }
+                ],
+                nextEpisode: 25, airingDay: "الأربعاء", hasNew: false
+            },
+            {
+                id: 12, title: "هاينتر × هاينتر", original: "Hunter x Hunter",
+                image: "https://kimi-web-img.moonshot.cn/img/japanesegallery.com/f42e2ebaf30e7ccd57e1426059154d862770350c.jpg",
+                rating: 9.6, episodes: 148, year: 2011, quality: "1080p",
+                category: ["shonen", "action", "adventure"],
+                platforms: [
+                    { name: "Crunchyroll", url: "https://www.crunchyroll.com/series/GY3VKX1MR/hunter-x-hunter", type: "crunchyroll" },
+                    { name: "Netflix", url: "https://www.netflix.com/search?q=hunter%20x%20hunter", type: "netflix" }
+                ],
+                nextEpisode: null, airingDay: null, hasNew: false
+            },
+            {
+                id: 13, title: "سباي × فاميلي", original: "Spy x Family",
+                image: "https://kimi-web-img.moonshot.cn/img/static.wikia.nocookie.net/6c3c0ea6f4e45b8defcb4bcf110aa76d46b2222d",
+                rating: 9.3, episodes: 37, year: 2022, quality: "1080p",
+                category: ["shonen", "comedy", "action"],
+                platforms: [
+                    { name: "Crunchyroll", url: "https://www.crunchyroll.com/series/G4PH0WXVJ/spy-x-family", type: "crunchyroll" },
+                    { name: "Netflix", url: "https://www.netflix.com/search?q=spy%20x%20family", type: "netflix" }
+                ],
+                nextEpisode: 38, airingDay: "السبت", hasNew: false
+            },
+            {
+                id: 14, title: "طوكيو ريفنجرز", original: "Tokyo Revengers",
+                image: "https://kimi-web-img.moonshot.cn/img/m.media-amazon.com/7d5efc197c595efeedcc3bd81da526f6b96f4a97.jpg",
+                rating: 9.1, episodes: 50, year: 2021, quality: "1080p",
+                category: ["shonen", "action"],
+                platforms: [
+                    { name: "Crunchyroll", url: "https://www.crunchyroll.com/series/G3KHEVMN1/tokyo-revengers", type: "crunchyroll" },
+                    { name: "Netflix", url: "https://www.netflix.com/search?q=tokyo%20revengers", type: "netflix" }
+                ],
+                nextEpisode: 51, airingDay: "الأربعاء", hasNew: false
+            },
+            {
+                id: 15, title: "ريزيرو", original: "Re:Zero",
+                image: "https://kimi-web-img.moonshot.cn/img/www.arthipo.com/f93ede5a14abb13acec015ee779304132dda7ad3.webp",
+                rating: 9.4, episodes: 50, year: 2016, quality: "1080p",
+                category: ["isekai", "fantasy", "romance"],
+                platforms: [
+                    { name: "Crunchyroll", url: "https://www.crunchyroll.com/series/GRGG7P39R/rezero-starting-life-in-another-world", type: "crunchyroll" }
+                ],
+                nextEpisode: 51, airingDay: "الأربعاء", hasNew: false
+            }
+        ];
+
+        let watchlist = [];
+        let progress = {};
+        let newEpisodes = [];
+
+        function init() {
+            loadFromStorage();
+            renderSections();
+            updateWatchlistUI();
+            updateNewEpisodesUI();
+            updateFabBadge();
+        }
+
+        function loadFromStorage() {
+            try {
+                const saved = localStorage.getItem('animeGuideData');
+                if (saved) {
+                    const data = JSON.parse(saved);
+                    watchlist = data.watchlist || [];
+                    progress = data.progress || {};
+                    newEpisodes = data.newEpisodes || [];
+                    if (data.animeState) {
+                        data.animeState.forEach(s => {
+                            const a = animeData.find(x => x.id === s.id);
+                            if (a) { a.episodes = s.episodes; a.nextEpisode = s.nextEpisode; a.hasNew = s.hasNew; }
+                        });
+                    }
+                }
+            } catch(e) {}
+        }
+
+        function saveToStorage() {
+            try {
+                const animeState = animeData.map(a => ({ id: a.id, episodes: a.episodes, nextEpisode: a.nextEpisode, hasNew: a.hasNew }));
+                localStorage.setItem('animeGuideData', JSON.stringify({ watchlist, progress, newEpisodes, animeState }));
+            } catch(e) {}
+        }
+
+        function createCard(anime) {
+            const inList = watchlist.includes(anime.id);
+            const platformLinks = anime.platforms.map(p => 
+                `<a href="${p.url}" target="_blank" class="platform-link ${p.type}" onclick="event.stopPropagation()">
+                    <i class="fas fa-external-link-alt"></i> ${p.name}
+                </a>`
+            ).join('');
+
+            return `
+                <div class="anime-card" data-category="${anime.category.join(' ')}" data-platforms="${anime.platforms.map(p=>p.type).join(' ')}">
+                    <div class="card-image">
+                        <img src="${anime.image}" alt="${anime.title}" loading="lazy">
+                        <span class="quality-badge">${anime.quality}</span>
+                        <span class="ep-badge">${anime.episodes} حلقة</span>
+                        ${anime.hasNew ? '<span class="new-ep-badge">حلقة جديدة!</span>' : ''}
+                        <button class="watchlist-btn ${inList ? 'in-list' : ''}" onclick="event.stopPropagation(); toggleWatchlist(${anime.id})" title="${inList ? 'إزالة من القائمة' : 'أضف للقائمة'}">
+                            <i class="fas ${inList ? 'fa-check' : 'fa-plus'}"></i>
+                        </button>
+                        <div class="card-overlay">
+                            <div class="play-btn" onclick="event.stopPropagation(); openTracker(${anime.id})">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-info">
+                        <h3 class="card-title">${anime.title}</h3>
+                        <div class="card-meta">
+                            <span class="rating"><i class="fas fa-star"></i> ${anime.rating}</span>
+                            <span>${anime.year}</span>
+                        </div>
+                        <div class="platform-links">${platformLinks}</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderSections() {
+            const popular = animeData.slice(0, 6);
+            const topRated = [...animeData].sort((a, b) => b.rating - a.rating).slice(0, 6);
+            document.getElementById('popularGrid').innerHTML = popular.map(createCard).join('');
+            document.getElementById('ratedGrid').innerHTML = topRated.map(createCard).join('');
+        }
+
+        function toggleWatchlist(animeId) {
+            const index = watchlist.indexOf(animeId);
+            if (index > -1) {
+                watchlist.splice(index, 1);
+                delete progress[animeId];
+            } else {
+                watchlist.push(animeId);
+                progress[animeId] = [];
+            }
+            saveToStorage();
+            updateWatchlistUI();
+            renderSections();
+        }
+
+        function updateWatchlistUI() {
+            document.getElementById('watchlist-count').textContent = watchlist.length;
+            const container = document.getElementById('watchlist-content');
+            if (watchlist.length === 0) {
+                container.innerHTML = `
+                    <div class="watchlist-empty">
+                        <i class="fas fa-film"></i>
+                        <h3>قائمتك فارغة</h3>
+                        <p>أضف الأنمي المفضل لديك من الصفحة الرئيسية لبدء التتبع</p>
+                    </div>
+                `;
+            } else {
+                const items = watchlist.map(id => animeData.find(a => a.id === id)).filter(Boolean);
+                container.innerHTML = `<div class="anime-grid" style="margin-bottom: 0;">${items.map(anime => createCard(anime)).join('')}</div>`;
+            }
+            updateStats();
+        }
+
+        function showSection(section) {
+            document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+            document.getElementById('home-section').style.display = 'none';
+            document.getElementById('watchlist-section').classList.remove('active');
+            document.getElementById('new-episodes-section').classList.remove('active');
+            document.getElementById('stats-section').classList.remove('active');
+            if (section === 'home') {
+                document.getElementById('home-section').style.display = 'block';
+                document.getElementById('nav-home').classList.add('active');
+            } else if (section === 'watchlist') {
+                document.getElementById('watchlist-section').classList.add('active');
+                document.getElementById('nav-watchlist').classList.add('active');
+            } else if (section === 'new-episodes') {
+                document.getElementById('new-episodes-section').classList.add('active');
+                document.getElementById('nav-new').classList.add('active');
+            } else if (section === 'stats') {
+                document.getElementById('stats-section').classList.add('active');
+                document.getElementById('nav-stats').classList.add('active');
+            }
+        }
+
+        function filterCategory(category) {
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if ((category === 'all' && btn.textContent === 'الكل') || btn.textContent === getCategoryName(category)) {
+                    btn.classList.add('active');
+                }
+            });
+            document.querySelectorAll('.anime-card').forEach(card => {
+                card.style.display = (category === 'all' || card.dataset.category.includes(category)) ? 'block' : 'none';
+            });
+        }
+
+        function filterByPlatform(platform) {
+            document.querySelectorAll('.anime-card').forEach(card => {
+                card.style.display = card.dataset.platforms.includes(platform) ? 'block' : 'none';
+            });
+        }
+
+        function getCategoryName(cat) {
+            const names = { 'shonen': 'شونين', 'action': 'أكشن', 'adventure': 'مغامرات', 'fantasy': 'فانتازيا', 'isekai': 'إيسيكاي', 'romance': 'رومانسي', 'seinen': 'سينين', 'comedy': 'كوميدي' };
+            return names[cat] || cat;
+        }
+
+        function searchAnime() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            document.querySelectorAll('.anime-card').forEach(card => {
+                card.style.display = card.querySelector('.card-title').textContent.toLowerCase().includes(query) ? 'block' : 'none';
+            });
+        }
+
+        let currentAnimeId = null;
+
+        function openTracker(animeId) {
+            currentAnimeId = animeId;
+            const anime = animeData.find(a => a.id === animeId);
+            if (!anime) return;
+            const watched = progress[animeId] || [];
+
+            document.getElementById('trackerHeader').innerHTML = `
+                <img src="${anime.image}" alt="${anime.title}">
+                <div>
+                    <h2>${anime.title}</h2>
+                    <p>${anime.original} | ${anime.episodes} حلقة | ${anime.year}</p>
+                    <div class="platform-links" style="margin-top: 10px;">
+                        ${anime.platforms.map(p => `
+                            <a href="${p.url}" target="_blank" class="platform-link ${p.type}">
+                                <i class="fas fa-play"></i> شاهد على ${p.name}
+                            </a>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            renderEpisodeGrid(anime.episodes, watched, animeId);
+            updateProgress(anime.episodes, watched);
+            document.getElementById('trackerModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function renderEpisodeGrid(total, watched, animeId) {
+            const grid = document.getElementById('episodeGrid');
+            grid.innerHTML = '';
+            const maxEp = Math.min(total, 100);
+            const anime = animeData.find(a => a.id === animeId);
+            for (let i = 1; i <= maxEp; i++) {
+                const box = document.createElement('div');
+                const isNew = anime && anime.hasNew && i === anime.episodes;
+                box.className = `episode-box ${watched.includes(i) ? 'watched' : ''} ${isNew ? 'new-ep' : ''}`;
+                box.textContent = i;
+                box.onclick = () => toggleEpisode(i);
+                grid.appendChild(box);
+            }
+            if (total > 100) {
+                const more = document.createElement('div');
+                more.className = 'episode-box';
+                more.style.background = 'var(--primary)';
+                more.textContent = '...';
+                grid.appendChild(more);
+            }
+        }
+
+        function toggleEpisode(epNum) {
+            if (!progress[currentAnimeId]) progress[currentAnimeId] = [];
+            const idx = progress[currentAnimeId].indexOf(epNum);
+            if (idx > -1) progress[currentAnimeId].splice(idx, 1);
+            else progress[currentAnimeId].push(epNum);
+            const anime = animeData.find(a => a.id === currentAnimeId);
+            renderEpisodeGrid(anime.episodes, progress[currentAnimeId], currentAnimeId);
+            updateProgress(anime.episodes, progress[currentAnimeId]);
+            saveToStorage();
+            updateStats();
+        }
+
+        function updateProgress(total, watched) {
+            const percent = Math.round((watched.length / total) * 100);
+            document.getElementById('watched-count').textContent = watched.length;
+            document.getElementById('total-count').textContent = total;
+            document.getElementById('progress-percent').textContent = percent + '%';
+            document.getElementById('progress-bar').style.width = percent + '%';
+        }
+
+        function markAllWatched() {
+            const anime = animeData.find(a => a.id === currentAnimeId);
+            progress[currentAnimeId] = Array.from({length: anime.episodes}, (_, i) => i + 1);
+            renderEpisodeGrid(anime.episodes, progress[currentAnimeId], currentAnimeId);
+            updateProgress(anime.episodes, progress[currentAnimeId]);
+            saveToStorage();
+            updateStats();
+        }
+
+        function resetProgress() {
+            progress[currentAnimeId] = [];
+            const anime = animeData.find(a => a.id === currentAnimeId);
+            renderEpisodeGrid(anime.episodes, [], currentAnimeId);
+            updateProgress(anime.episodes, []);
+            saveToStorage();
+            updateStats();
+        }
+
+        function closeTracker() {
+            document.getElementById('trackerModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+            currentAnimeId = null;
+        }
+
+        function updateStats() {
+            const totalAnime = watchlist.length;
+            let totalEpisodes = 0;
+            let totalHours = 0;
+            watchlist.forEach(id => {
+                const anime = animeData.find(a => a.id === id);
+                const watched = progress[id] || [];
+                totalEpisodes += watched.length;
+                if (anime) totalHours += watched.length * 24;
+            });
+            document.getElementById('total-anime').textContent = totalAnime;
+            document.getElementById('total-episodes').textContent = totalEpisodes;
+            document.getElementById('total-hours').textContent = Math.round(totalHours / 60);
+
+            const details = document.getElementById('stats-details');
+            if (watchlist.length > 0) {
+                details.innerHTML = watchlist.map(id => {
+                    const anime = animeData.find(a => a.id === id);
+                    const watched = progress[id] || [];
+                    const percent = Math.round((watched.length / anime.episodes) * 100);
+                    return `
+                        <div style="display: flex; align-items: center; gap: 15px; padding: 15px; background: var(--bg-dark); border-radius: 12px; margin-bottom: 10px;">
+                            <img src="${anime.image}" style="width: 50px; height: 70px; object-fit: cover; border-radius: 8px;">
+                            <div style="flex: 1;">
+                                <h4>${anime.title}</h4>
+                                <div class="progress-bar" style="margin-top: 8px;">
+                                    <div class="progress-fill" style="width: ${percent}%"></div>
+                                </div>
+                                <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 5px;">
+                                    ${watched.length} / ${anime.episodes} حلقة (${percent}%)
+                                </p>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            } else {
+                details.innerHTML = '<p style="text-align: center; color: var(--text-secondary); padding: 40px;">أضف أنمي لقائمتك لرؤية الإحصائيات</p>';
+            }
+        }
+
+        /* ===== CHECK FOR NEW EPISODES ===== */
+        function checkForNewEpisodes() {
+            const fab = document.getElementById('updateFab');
+            fab.classList.add('spinning');
+            showToast('جاري التحديث...', 'يتم البحث عن الحلقات الجديدة');
+
+            setTimeout(() => {
+                fab.classList.remove('spinning');
+                const updated = [];
+                const now = new Date();
+                const today = ['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'][now.getDay()];
+
+                animeData.forEach(anime => {
+                    if (!anime.nextEpisode || !anime.airingDay) return;
+                    // Check if it's airing day and hasn't been checked recently
+                    const isAiringDay = anime.airingDay === today;
+                    const chance = isAiringDay ? 0.7 : 0.15;
+                    if (Math.random() < chance && !anime.hasNew) {
+                        anime.episodes = anime.nextEpisode;
+                        anime.nextEpisode = anime.nextEpisode + 1;
+                        anime.hasNew = true;
+                        newEpisodes.unshift({
+                            id: Date.now() + anime.id,
+                            animeId: anime.id,
+                            episodeNum: anime.episodes,
+                            title: anime.title,
+                            image: anime.image,
+                            time: now.toLocaleString('ar-SA')
+                        });
+                        updated.push({ title: anime.title, episode: anime.episodes, image: anime.image });
+                    }
+                });
+
+                saveToStorage();
+                renderSections();
+                updateWatchlistUI();
+                updateNewEpisodesUI();
+                updateFabBadge();
+                showUpdateResult(updated);
+            }, 2000);
+        }
+
+        function showUpdateResult(updated) {
+            const modal = document.getElementById('updateModal');
+            const content = document.getElementById('updateModalContent');
+            if (updated.length === 0) {
+                content.innerHTML = `
+                    <div class="update-empty">
+                        <i class="fas fa-search"></i>
+                        <h3>لا توجد حلقات جديدة</h3>
+                        <p>لم يتم العثور على حلقات جديدة في هذا التحديث</p>
+                    </div>
+                `;
+            } else {
+                content.innerHTML = `
+                    <p style="color: var(--text-secondary); margin-bottom: 20px;">
+                        <i class="fas fa-check-circle" style="color: var(--success);"></i>
+                        تم العثور على ${updated.length} حلقة جديدة!
+                    </p>
+                    ${updated.map(a => `
+                        <div class="update-item">
+                            <img src="${a.image}" alt="${a.title}">
+                            <div class="info">
+                                <h4>${a.title}</h4>
+                                <p>الحلقة ${a.episode} متوفرة الآن!</p>
+                            </div>
+                            <i class="fas fa-check-circle" style="color: var(--success); font-size: 1.2rem;"></i>
+                        </div>
+                    `).join('')}
+                `;
+            }
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeUpdateModal() {
+            document.getElementById('updateModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function updateNewEpisodesUI() {
+            const container = document.getElementById('new-episodes-content');
+            if (newEpisodes.length === 0) {
+                container.innerHTML = `
+                    <div class="watchlist-empty">
+                        <i class="fas fa-tv"></i>
+                        <h3>لا توجد حلقات جديدة</h3>
+                        <p>ستظهر هنا الحلقات الجديدة التي تم إصدارها</p>
+                    </div>
+                `;
+                return;
+            }
+            container.innerHTML = `
+                <div class="new-episodes-grid">
+                    ${newEpisodes.map(ep => `
+                        <div class="new-episode-card" onclick="openTracker(${ep.animeId})">
+                            <img src="${ep.image}" alt="${ep.title}">
+                            <div class="new-episode-info">
+                                <h3>${ep.title}</h3>
+                                <p>الحلقة ${ep.episodeNum}</p>
+                            </div>
+                            <span class="new-episode-badge">جديد</span>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function updateFabBadge() {
+            const count = animeData.filter(a => a.hasNew).length;
+            const badge = document.getElementById('fab-badge');
+            if (count > 0) { badge.textContent = count; badge.style.display = 'flex'; }
+            else { badge.style.display = 'none'; }
+        }
+
+        /* ===== TOAST ===== */
+        function showToast(title, message) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = `
+                <i class="fas fa-info-circle toast-icon"></i>
+                <div class="toast-content">
+                    <h4>${title}</h4>
+                    <p>${message}</p>
+                </div>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 5000);
+        }
+
+        document.getElementById('trackerModal').addEventListener('click', function(e) {
+            if (e.target === this) closeTracker();
+        });
+        document.getElementById('updateModal').addEventListener('click', function(e) {
+            if (e.target === this) closeUpdateModal();
+        });
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') { closeTracker(); closeUpdateModal(); }
+        });
+
+        init();
+    </script>
+</body>
+</html>
